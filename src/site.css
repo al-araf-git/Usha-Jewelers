@@ -1,0 +1,94 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../js/site.js";
+
+@font-face{font-family:Rosarivo;src:url(../fonts/rosarivo-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Tiro Bangla";src:url(../fonts/tiro-bangla-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0964-0965,U+0980-09FF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-latin-400-normal.woff2) format("woff2");font-display:swap;font-weight:400}
+@font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-latin-500-normal.woff2) format("woff2");font-display:swap;font-weight:500}
+@font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-bengali-400-normal.woff2) format("woff2");font-display:swap;font-weight:400;unicode-range:U+0964-0965,U+0980-09FF,U+09F3,U+200C-200D,U+25CC}
+@font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-bengali-500-normal.woff2) format("woff2");font-display:swap;font-weight:500;unicode-range:U+0964-0965,U+0980-09FF,U+09F3,U+200C-200D,U+25CC}
+
+@theme{
+  /* the sky from before sunrise to morning */
+  --color-night:#260a1f;
+  --color-madder:#6f0f2c;
+  --color-alta:#b01a35;
+  --color-rose:#eda79c;
+  --color-morning:#fbe3e0;
+  --color-gold:#f0bd5a;
+  --font-display:Rosarivo,"Tiro Bangla",serif;
+  --font-sans:"Hind Siliguri",sans-serif;
+  --ease-silk:cubic-bezier(.22,.8,.2,1);
+}
+
+@layer base{
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased;text-wrap:pretty}
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;text-wrap:balance}
+  :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+  button,summary{cursor:pointer}
+  ::selection{background:var(--color-gold);color:var(--color-night)}
+}
+
+/* ---------- hero ---------- */
+.sky{background:linear-gradient(180deg,#1b0719 0%,#3c0b28 34%,#7a1130 62%,#ae2f38 84%,#d4593f 100%)}
+.sky-light{background:linear-gradient(180deg,#7a1c44 0%,#c4405a 38%,#ec8a78 68%,#ffcf9c 100%);opacity:var(--dawn,0)}
+.glow{background:radial-gradient(closest-side,rgb(255 226 170/.95),rgb(255 176 116/.55) 38%,rgb(240 110 90/.18) 68%,transparent);opacity:calc(.25 + var(--dawn,0)*.75)}
+/* ring and lettering share one unit, so the near side of the bangle always falls between two letters */
+#dawn,#visit{--s:min(72vw,87svh);--shift:.058}
+html[lang=bn] :is(#dawn,#visit){--s:min(84vw,87svh);--shift:.036}
+.sun{width:var(--s);height:var(--s);translate:calc(var(--s)*var(--shift)) 0}
+.wordmark{font-family:var(--font-display);font-size:calc(var(--s)*.52);line-height:1;letter-spacing:-.01em}
+.wordmark .gap{margin-right:.11em}
+html[lang=bn] .wordmark{font-size:calc(var(--s)*.69);translate:0 calc(var(--s)*.05);line-height:1.25;letter-spacing:0}
+.js .wordmark{clip-path:inset(-20% 50% -30% 50%);transition:clip-path 1.5s var(--ease-silk)}
+.js .risen .wordmark{clip-path:inset(-20% -10% -30% -10%)}
+.js .hero-copy{opacity:0;transition:opacity 1.2s .5s,color .6s}
+.day .hero-copy{color:var(--color-night)}
+.js .risen .hero-copy{opacity:1}
+
+/* phones held sideways: name on the right, words on the left */
+@media (orientation:landscape) and (max-height:500px){
+  #dawn,html[lang=bn] #dawn{--s:min(44vw,86svh)}
+  #lift{left:68%;top:54%}
+  .hero-copy{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1rem;right:auto;width:33vw;bottom:1.5rem}
+  .hero-copy p{font-size:1.125rem}
+}
+
+/* the smallest phones: keep both buttons on one row */
+@media (max-width:359px){
+  .hero-copy{gap:1rem;bottom:1.25rem}
+  .hero-copy p{font-size:1.125rem}
+  .hero-copy a{padding:.875rem 1rem;font-size:.9375rem}
+  .hero-copy div{gap:.5rem}
+  #lift{top:36%}
+}
+
+/* words catch the light as they are read */
+.lit span{opacity:var(--o,1)}
+
+/* ---------- collection trays ---------- */
+.tray{flex:1 1 0;transition:flex-grow .9s var(--ease-silk)}
+.tray[aria-expanded=true]{flex-grow:5.2}
+.tray img{transition:transform 1.4s var(--ease-silk)}
+.tray[aria-expanded=true] img{transform:scale(1.04)}
+
+/* ---------- 916 ---------- */
+.bead{transform:scale(0);transition:transform .6s var(--ease-silk);transition-delay:calc(var(--i)*55ms)}
+.seen .bead,html:not(.js) .bead{transform:none}
+
+/* ---------- customer card ---------- */
+.card{transform:perspective(1100px) rotateX(var(--rx,6deg)) rotateY(var(--ry,-12deg));transition:transform .5s var(--ease-silk);
+  background:radial-gradient(120% 140% at var(--mx,20%) var(--my,0%),#a81d3d,#6f0f2c 48%,#3a0a24)}
+.foil{background:linear-gradient(100deg,#b97a24,#ffe6a6 calc(var(--fx,35)*1%),#c58a30 calc(var(--fx,35)*1% + 28%),#f6cf7c);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.link{background-origin:content-box!important;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--ease-silk)}
+.navlink{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease-silk)}
+.navlink:hover{background-size:100% 1px}
+.link:hover{background-size:0 1px;background-position:100% 100%}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+}

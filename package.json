@@ -1,0 +1,18 @@
+{
+  "name": "usha-jewellers",
+  "version": "1.0.0",
+  "description": "Website for Usha Jewellers, Mirpur 12, Dhaka",
+  "scripts": {
+    "build": "tailwindcss -i src/site.css -o css/site.css --minify",
+    "watch": "tailwindcss -i src/site.css -o css/site.css --watch"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource/hind-siliguri": "^6.0.0",
+    "@fontsource/rosarivo": "^6.0.0",
+    "@fontsource/tiro-bangla": "^6.0.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
